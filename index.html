@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173b35">
+  <meta name="description" content="Ficha de identificación y recuperación de Achira, pastor alemán.">
+  <title>Achira | Ayudame a volver a casa</title>
+  <style>
+    :root{color-scheme:light;--ink:#1e2926;--muted:#66736e;--green:#173b35;--green2:#24594e;--paper:#f5f7f5;--line:#e1e8e3;--white:#fff;--amber:#fff2d6;--red:#a52c2c}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+    .wrap{width:min(100% - 28px,560px);margin:24px auto 40px}
+    .card{background:var(--white);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 12px 34px rgba(24,55,45,.08)}
+    .top{background:var(--green);color:#fff;padding:19px 22px;text-align:center}
+    .eyebrow{font-size:11px;letter-spacing:.16em;font-weight:700;opacity:.85}
+    h1{font-size:32px;line-height:1.1;margin:7px 0 3px;letter-spacing:.04em}
+    .breed{margin:0;color:#d9e8e1;font-size:14px}
+    .photo{display:block;width:100%;max-height:430px;object-fit:cover;object-position:center 43%;background:#e9eee9}
+    .content{padding:22px}
+    .status{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 12px;border-radius:12px;background:#e8f4ec;color:#205c36;font-weight:800;font-size:13px;letter-spacing:.04em;margin-bottom:17px}
+    .status.lost{background:#fff0ed;color:var(--red)}
+    .dot{width:9px;height:9px;border-radius:50%;background:currentColor}
+    h2{font-size:19px;margin:0 0 5px}
+    .intro{margin:0 0 18px;color:var(--muted);font-size:14px}
+    .actions{display:grid;gap:10px}
+    a.btn,button.btn{display:flex;align-items:center;justify-content:center;gap:9px;min-height:49px;padding:12px 15px;border:0;border-radius:12px;text-decoration:none;font:700 15px system-ui;cursor:pointer}
+    .primary{background:#167447;color:#fff}
+    .secondary{background:#eef3f0;color:var(--green);border:1px solid var(--line)!important}
+    .call{background:var(--green);color:#fff}
+    .small{font-size:13px;color:var(--muted);margin:14px 0 0;text-align:center}
+    .location-note{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:12px}
+    .footer{padding:15px 22px;background:#f8faf8;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:12px}
+    .paw{font-size:18px}
+    @media(min-width:520px){.wrap{margin-top:36px}.content{padding:26px}}
+  </style>
+</head>
+<body>
+<main class="wrap">
+  <article class="card">
+    <header class="top">
+      <div class="eyebrow">IDENTIFICACIÓN Y REENCUENTRO</div>
+      <h1>ACHIRA</h1>
+      <p class="breed">Pastor alemán</p>
+    </header>
+    <img class="photo" src="achira.jpg" alt="Achira, pastor alemán de pelaje negro y marrón, de pie sobre el césped">
+    <section class="content">
+      <div id="status" class="status"><span class="dot"></span><span id="statusText">ESTOY EN CASA</span></div>
+      <h2>¿Me encontraste?</h2>
+      <p class="intro">¡Gracias por ayudarme! Contactá a mi familia para que pueda volver a casa.</p>
+      <div class="actions">
+        <a class="btn primary" id="waMain" href="#" rel="noopener">✉️ Avisar por WhatsApp</a>
+        <a class="btn call" href="tel:+543435366866">☎️ Llamar al contacto principal</a>
+        <a class="btn secondary" href="tel:+543435340053">☎️ Llamar al contacto alternativo</a>
+        <button class="btn secondary" id="shareLocation" type="button">📍 Compartir dónde me encontraste</button>
+      </div>
+      <p class="small">Zona de residencia: Chacras del Sauce · Sauce Montrull · Entre Ríos</p>
+      <div class="location-note">Al compartir ubicación, tu teléfono puede pedir permiso para acceder a ella. La ubicación se enviará únicamente al contacto familiar mediante WhatsApp; no se almacena en esta página.</div>
+    </section>
+    <footer class="footer"><span class="paw">🐾</span> Gracias por cuidar de Achira.</footer>
+  </article>
+</main>
+<script>
+  // Para cambiar el aviso, editar solo este valor: "home" o "lost".
+  const PET_STATUS = "home";
+  const statusBox = document.getElementById("status");
+  const statusText = document.getElementById("statusText");
+  if (PET_STATUS === "lost") {
+    statusBox.classList.add("lost");
+    statusText.textContent = "ESTOY PERDIDA";
+  }
+  const phone = "5493435366866";
+  const message = "Hola, encontré a Achira. Quiero ayudarla a regresar con su familia.";
+  document.getElementById("waMain").href =
+    "https://wa.me/" + phone + "?text=" + encodeURIComponent(message);
+
+  document.getElementById("shareLocation").addEventListener("click", () => {
+    const send = (text) => {
+      const url = "https://wa.me/" + phone + "?text=" + encodeURIComponent(text);
+      window.location.href = url;
+    };
+    if (!("geolocation" in navigator)) {
+      send("Hola, encontré a Achira. No pude obtener mi ubicación automáticamente. Mi ubicación aproximada es: ");
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const lat = pos.coords.latitude;
+        const lon = pos.coords.longitude;
+        const map = "https://www.google.com/maps?q=" + lat + "," + lon;
+        send("Hola, encontré a Achira. La ubicación donde está es: " + map);
+      },
+      () => {
+        send("Hola, encontré a Achira. No pude compartir mi GPS. Te escribo para coordinar dónde está.");
+      },
+      {enableHighAccuracy:true, timeout:12000, maximumAge:60000}
+    );
+  });
+</script>
+</body>
+</html>
